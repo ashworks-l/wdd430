@@ -1,8 +1,10 @@
 
+import Link from "next/link";
 import {
   fetchFilteredProjects,
   getProjects,
 } from "@/lib/projects-db";
+import DeleteProjectButton from "./DeleteProjectButton";
 
 interface ProjectListProps {
   type?: "school" | "opensource";
@@ -49,6 +51,17 @@ export default async function ProjectList({
           <p className="mt-2 text-sm">
             Technologies: {project.technologies.join(", ")}
           </p>
+
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              href={`/projects/${project.id}/edit`}
+              className="rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700"
+            >
+              Edit
+            </Link>
+
+            <DeleteProjectButton id={project.id} />
+          </div>
         </article>
       ))}
     </div>
