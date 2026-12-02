@@ -1,9 +1,13 @@
-'use client';
+﻿'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-export default function NavLinks() {
+interface NavLinksProps {
+  isLoggedIn: boolean;
+}
+
+export default function NavLinks({ isLoggedIn }: NavLinksProps) {
   const pathname = usePathname();
 
   const links = [
@@ -11,6 +15,9 @@ export default function NavLinks() {
     { href: '/about', label: 'About' },
     { href: '/contact', label: 'Contact' },
     { href: '/projects', label: 'Projects' },
+    isLoggedIn
+      ? { href: '/dashboard', label: 'Dashboard' }
+      : { href: '/login', label: 'Login' },
   ];
 
   return (

@@ -1,5 +1,4 @@
-
-import Link from "next/link";
+﻿import Link from "next/link";
 
 export default function ProjectsLayout({
   children,
@@ -19,13 +18,6 @@ export default function ProjectsLayout({
 
         <Link href="/projects/school" prefetch={false}>
           School
-        </Link>
-
-        <Link
-          href="/projects/new"
-          className="rounded-lg bg-green-700 px-4 py-2 text-white hover:bg-green-800"
-        >
-          + Add Project
         </Link>
       </nav>
 

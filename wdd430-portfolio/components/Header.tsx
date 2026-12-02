@@ -1,5 +1,16 @@
-import Link from 'next/link';
-import NavLinks from './NavLinks';
+﻿import Link from "next/link";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { auth } from "@/auth";
+import NavLinks from "./NavLinks";
+
+async function AuthenticatedNavigation() {
+  await connection();
+
+  const session = await auth();
+
+  return <NavLinks isLoggedIn={Boolean(session?.user)} />;
+}
 
 export default function Header() {
   return (
@@ -9,7 +20,18 @@ export default function Header() {
           My Portfolio
         </Link>
 
-        <NavLinks />
+        <Suspense
+          fallback={
+            <div className="flex gap-6">
+              <span>Home</span>
+              <span>About</span>
+              <span>Contact</span>
+              <span>Projects</span>
+            </div>
+          }
+        >
+          <AuthenticatedNavigation />
+        </Suspense>
       </nav>
     </header>
   );

@@ -1,10 +1,7 @@
-
-import Link from "next/link";
-import {
+﻿import {
   fetchFilteredProjects,
   getProjects,
 } from "@/lib/projects-db";
-import DeleteProjectButton from "./DeleteProjectButton";
 
 interface ProjectListProps {
   type?: "school" | "opensource";
@@ -22,11 +19,7 @@ export default async function ProjectList({
     : await fetchFilteredProjects(query, currentPage);
 
   if (projects.length === 0) {
-    return (
-      <p className="mt-6">
-        No projects found.
-      </p>
-    );
+    return <p className="mt-6">No projects found.</p>;
   }
 
   return (
@@ -36,13 +29,9 @@ export default async function ProjectList({
           key={project.id}
           className="rounded-lg border p-6 shadow-sm"
         >
-          <h2 className="text-xl font-bold">
-            {project.title}
-          </h2>
+          <h2 className="text-xl font-bold">{project.title}</h2>
 
-          <p className="mt-2">
-            {project.description}
-          </p>
+          <p className="mt-2">{project.description}</p>
 
           <p className="mt-3 text-sm font-semibold">
             Type: {project.type}
@@ -52,16 +41,31 @@ export default async function ProjectList({
             Technologies: {project.technologies.join(", ")}
           </p>
 
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link
-              href={`/projects/${project.id}/edit`}
-              className="rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700"
-            >
-              Edit
-            </Link>
+          {project.github && (
+            <p className="mt-4">
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 underline"
+              >
+                GitHub
+              </a>
+            </p>
+          )}
 
-            <DeleteProjectButton id={project.id} />
-          </div>
+          {project.demo && (
+            <p className="mt-2">
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 underline"
+              >
+                Live Demo
+              </a>
+            </p>
+          )}
         </article>
       ))}
     </div>
