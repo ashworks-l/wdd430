@@ -1,4 +1,12 @@
-﻿import Link from "next/link";
+﻿
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description:
+    "Explore my web development projects, including open source and school projects.",
+};
 
 export default function ProjectsLayout({
   children,

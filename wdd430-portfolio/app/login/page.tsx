@@ -1,9 +1,14 @@
-﻿import type { Metadata } from "next";
+﻿
+import type { Metadata } from "next";
 import LoginForm from "./LoginForm";
 
 export const metadata: Metadata = {
-  title: "Admin Login | My Portfolio",
+  title: "Admin Login",
   description: "Sign in to manage portfolio projects.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function LoginPage() {

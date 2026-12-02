@@ -1,8 +1,18 @@
 ﻿
+import type { Metadata } from "next";
 import Link from "next/link";
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
 import { logout } from "./actions";
+
+export const metadata: Metadata = {
+  title: "Dashboard",
+  description: "Manage your portfolio projects and content.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export const instant = false;
 
