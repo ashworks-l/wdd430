@@ -1,5 +1,12 @@
 
+import type { Metadata } from "next";
 import ProjectList from "../components/ProjectList";
+
+export const metadata: Metadata = {
+  title: "Home",
+  description:
+    "Welcome to my web development portfolio. Explore my projects, skills, and the technologies I have learned.",
+};
 
 const projects = [
   {

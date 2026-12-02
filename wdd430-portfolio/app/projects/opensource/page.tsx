@@ -1,5 +1,12 @@
 
+import type { Metadata } from "next";
 import ProjectList from "../ProjectList";
+
+export const metadata: Metadata = {
+  title: "Open Source Projects",
+  description:
+    "Discover my open source web development projects and the technologies used to build them.",
+};
 
 export default function OpenSourcePage() {
   return (

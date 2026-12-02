@@ -1,6 +1,13 @@
 
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import ProjectList from "../ProjectList";
+
+export const metadata: Metadata = {
+  title: "School Projects",
+  description:
+    "Explore web development projects created as part of my programming studies and coursework.",
+};
 
 function SchoolProjectSkeleton() {
   return (
